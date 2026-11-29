@@ -1,8 +1,38 @@
 # Reinforcement Learning for Competitive eSIM Pricing
 
-A computational research project investigating dynamic pricing through sequential decisions in a simulated two-provider market for 10 GB eSIM packages. Deep Q-learning and Soft Actor-Critic (SAC) learn against fixed and reactive pricing strategies under stochastic customer demand.
+Dynamic pricing experiments in a simulated two-provider market for 10 GB eSIM packages. The project compares Deep Q-learning and Soft Actor-Critic (SAC) against fixed and reactive competitors.
 
-The project combines an income-dependent customer simulator, discrete and continuous pricing environments, seeded training/evaluation, and analysis of revenue and competitive advantage. It is a **simulated market**, not a commercially validated pricing system. The committed figures are illustrative experiment outputs; they do not establish statistically robust superiority.
+**Focus:** stochastic customer demand, sequential pricing decisions, reward design, and reproducible evaluation.
+
+**Stack:** Python · TensorFlow/Keras · Stable Baselines · OpenAI Gym · NumPy/SciPy
+
+## Experiment overview
+
+| Component | Setup |
+| --- | --- |
+| Agents | Deep Q-learning with 91 price actions; continuous-action SAC |
+| Competitors | Fixed, TwoBound, CartelTwoBound |
+| Price range | 1,000–10,000 KZT |
+| Default schedule | 50,000 training steps; 10,000 evaluation steps; 5 runs |
+
+![Revenue comparison across pricing strategies](cool_comp_results/figures/revenue_comparison.png)
+
+*Archived evaluation results. The displayed per-run plots contain run 00; the configured five-run study is not verified. Raw histories and experiment manifests are not included.*
+
+## Quick start
+
+Use **64-bit Python 3.7** with the pinned legacy dependencies.
+
+```sh
+python -m pip install -r requirements.txt
+python test_market.py
+python run_experiments.py --smoke-test --output-dir experiments/esim_smoke
+```
+
+Start with [run_experiments.py](run_experiments.py), [gym_esim.json](gym_esim.json), and [customer_model.py](customer_model.py). This is a simulation study without real-market validation.
+
+<details>
+<summary><strong>Technical details, full reproduction commands, and references</strong></summary>
 
 ## Research objectives
 
@@ -203,3 +233,5 @@ The first command generates the checkpoints expected by the duel's default paths
 - The source attributes customer modeling to **Elliott et al. (2024)**, but supplies no complete bibliographic reference or cited PDF. That attribution is retained; a precise paper identification remains unresolved.
 - Prioritized replay retains code attribution to [Morvan Zhou's Dueling DQN/Prioritized Replay implementation](https://github.com/MorvanZhou/Reinforcement-learning-with-tensorflow/blob/master/experiments/Solve_LunarLander/DuelingDQNPrioritizedReplay.py) and [Jaromír Janisch’s AI-blog implementation](https://github.com/jaromiru/AI-blog/blob/master/Seaquest-DDQN-PER.py) (cited as `jaara/AI-blog` in the source) in [gymql/store.py](gymql/store.py). SAC uses [Stable Baselines](https://github.com/hill-a/stable-baselines).
 - No top-level license file is present. Existing source attribution does not establish a blanket reuse license; verify upstream and repository permissions before redistribution.
+
+</details>
